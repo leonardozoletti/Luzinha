@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Com Todo Amor para Você, Mãe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 50%, #d63031 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 50px;
+            animation: explode 2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .love-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(231, 76, 60, 0.95);
+            color: white;
+            padding: 40px 60px;
+            border-radius: 30px;
+            font-size: 2.5em;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: popIn 0.5s ease-out forwards;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .love-message.fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: fadeIn 1s ease-in;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            color: #e74c3c;
+            font-size: 60px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #e74c3c;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(231, 76, 60, 0.3);
+        }
+
+        .message {
+            color: #444;
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .stars {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .star1 { top: 20px; left: 30px; animation-delay: 0s; }
+        .star2 { top: 50px; right: 40px; animation-delay: 0.5s; }
+        .star3 { bottom: 60px; left: 50px; animation-delay: 1s; }
+        .star4 { bottom: 40px; right: 60px; animation-delay: 1.5s; }
+
+        .blessing {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.2em;
+            color: #2d3436;
+            font-style: italic;
+            box-shadow: 0 10px 25px rgba(253, 203, 110, 0.4);
+            border: 3px solid #f39c12;
+        }
+
+        .flowers {
+            text-align: center;
+            font-size: 40px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            letter-spacing: 10px;
+        }
+
+        .photos-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 100px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .click-hint {
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            animation: pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.5);
+            z-index: 100;
+            border: 3px solid white;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                box-shadow: 0 10px 30px rgba(231, 76, 60, 0.5);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.08);
+                box-shadow: 0 15px 40px rgba(231, 76, 60, 0.8);
+            }
+        }
+
+        .family-photos {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .family-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 4px solid #e74c3c;
+        }
+
+        .family-photo:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .maya-photo-container {
+            flex: 1;
+        }
+
+        .maya-photo {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 4px solid #e74c3c;
+        }
+
+        .maya-photo:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-surprise {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+            padding: 50px 70px;
+            border-radius: 30px;
+            font-size: 2.8em;
+            font-weight: bold;
+            z-index: 10001;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            pointer-events: none;
+            border: 5px solid white;
+        }
+
+        .music-surprise.show {
+            animation: musicPopIn 0.6s ease-out forwards;
+        }
+
+        @keyframes musicPopIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-10deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15) rotate(5deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .music-surprise.fade-out {
+            animation: musicFadeOut 0.6s ease-out forwards;
+        }
+
+        @keyframes musicFadeOut {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.7);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .message {
+                font-size: 1.1em;
+            }
+
+            .photos-container {
+                flex-direction: column;
+            }
+
+            .family-photos,
+            .maya-photo-container {
+                width: 100%;
+            }
+
+            .music-surprise {
+                font-size: 2em;
+                padding: 35px 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Áudio que vai tocar após 3 cliques -->
+    <audio id="background-music" loop>
+        <source src="BrunoMars.weba" type="audio/webm">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <div class="container">
+        <div class="stars star1">✨</div>
+        <div class="stars star2">✨</div>
+        <div class="stars star3">✨</div>
+        <div class="stars star4">✨</div>
+        
+        <div class="heart">❤️</div>
+        
+        <h1>Bem-vinda ao Lar, Mãe!</h1>
+        
+        <div class="message">
+            <p>Que alegria imensa ter você de volta em casa! 🏡</p>
+            <br>
+            <p>Você é a <span class="highlight">mulher mais forte e corajosa</span> que conheço. Passou por momentos difíceis com tanta dignidade e força.</p>
+            <br>
+            <p>Agora é hora de descansar, se cuidar e se recuperar cercada de todo o amor da família. Cada dia que passa você fica mais forte!</p>
+            <br>
+            <p>Estamos aqui para cuidar de você, assim como você sempre cuidou de todos nós com tanto carinho.</p>
+        </div>
+
+        <div class="blessing">
+            ✨ Que energias positivas e luz divina envolvam você todos os dias. Que sua recuperação seja rápida e completa. Você merece toda a paz, saúde e felicidade do mundo! ✨
+        </div>
+
+        <div class="flowers">🌸🌺🌻🌷🌹</div>
+        
+        <div class="photos-container">
+            <div class="click-hint">✨ Clique várias vezes nas fotos! (Até aparecer a mensagem 3x 👀) ✨</div>
+            <div class="family-photos">
+                <img src="Familia1.jpeg" alt="Família" class="family-photo">
+                <img src="Familia2.jpeg" alt="Família" class="family-photo">
+            </div>
+            <div class="maya-photo-container">
+                <img src="Maya.jpeg" alt="Maya" class="maya-photo">
+            </div>
+        </div>
+        
+        <div class="message" style="margin-top: 30px; font-size: 1.3em;">
+            <strong>Te amamos muito, nossa Luzinha! 💕</strong>
+        </div>
+    </div>
+
+    <script>
+        const container = document.querySelector('.container');
+        const photos = document.querySelectorAll('.family-photo, .maya-photo');
+        const audio = document.getElementById('background-music');
+        let isExploding = false;
+        let clickCount = 0;
+        let musicStarted = false;
+        
+        // Função para tocar a música
+        function playMusic() {
+            // Tenta tocar o áudio
+            audio.play().then(() => {
+                console.log('Música tocando!');
+            }).catch(error => {
+                console.error('Erro ao tocar música:', error);
+            });
+            
+            // Mostra mensagem especial de música
+            const musicMsg = document.createElement('div');
+            musicMsg.className = 'music-surprise show';
+            musicMsg.innerHTML = '🎵 SEM CHORAR, BORA CURTIR UM POUQUINHO DE BRUNINHO????🎵';
+            document.body.appendChild(musicMsg);
+            
+            setTimeout(() => {
+                musicMsg.classList.add('fade-out');
+                setTimeout(() => musicMsg.remove(), 600);
+            }, 4000);
+        }
+        
+        // Explosão quando clicar nas fotos
+        photos.forEach(photo => {
+            photo.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                if (isExploding) return;
+                isExploding = true;
+                
+                // Incrementa contador de cliques
+                clickCount++;
+                console.log('Cliques:', clickCount);
+                
+                // Se chegou a 3 cliques, toca a música
+                if (clickCount === 3 && !musicStarted) {
+                    musicStarted = true;
+                    playMusic();
+                }
+                
+                // Criar mensagem de amor
+                const loveMsg = document.createElement('div');
+                loveMsg.className = 'love-message';
+                
+                // Mensagem especial no 3º clique
+                if (clickCount === 3) {
+                    loveMsg.innerHTML = '🎉 SURPRESA! 🎉<br>SEM CHORAR, BORA CURTIR UM POUCO????';
+                } else {
+                    loveMsg.innerHTML = 'TE AMAMOS MUITO, MÃE! ❤️❤️❤️';
+                }
+                
+                document.body.appendChild(loveMsg);
+                
+                // Remover mensagem após 2 segundos
+                setTimeout(() => {
+                    loveMsg.classList.add('fade-out');
+                    setTimeout(() => loveMsg.remove(), 500);
+                }, 2000);
+                
+                // EXPLOSÃO ELEGANTE - 150 corações bem distribuídos
+                for (let i = 0; i < 150; i++) {
+                    setTimeout(() => {
+                        createHeart(e.clientX, e.clientY);
+                    }, i * 15);
+                }
+                
+                setTimeout(() => { isExploding = false; }, 3000);
+            });
+        });
+        
+        // Explosão quando clicar no container
+        container.addEventListener('click', function(e) {
+            if (isExploding) return;
+            isExploding = true;
+            
+            // Incrementa contador de cliques
+            clickCount++;
+            console.log('Cliques:', clickCount);
+            
+            // Se chegou a 3 cliques, toca a música
+            if (clickCount === 3 && !musicStarted) {
+                musicStarted = true;
+                playMusic();
+            }
+            
+            // Criar mensagem de amor
+            const loveMsg = document.createElement('div');
+            loveMsg.className = 'love-message';
+            
+            // Mensagem especial no 3º clique
+            if (clickCount === 3) {
+                loveMsg.innerHTML = '🎉 SURPRESA! 🎉<br>SEM CHORAR, BORA CURTIR UM POUCO????';
+            } else {
+                loveMsg.innerHTML = 'TE AMAMOS MUITO, MÃE! ❤️';
+            }
+            
+            document.body.appendChild(loveMsg);
+            
+            // Remover mensagem após 2 segundos
+            setTimeout(() => {
+                loveMsg.classList.add('fade-out');
+                setTimeout(() => loveMsg.remove(), 500);
+            }, 2000);
+            
+            // EXPLOSÃO SUAVE - 80 corações
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    createHeart(e.clientX, e.clientY);
+                }, i * 20);
+            }
+            
+            setTimeout(() => { isExploding = false; }, 2000);
+        });
+        
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-explosion';
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = (30 + Math.random() * 20) + 'px';
+            
+            // Direção aleatória elegante
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 250 + Math.random() * 400;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            heart.style.setProperty('--tx', tx + 'px');
+            heart.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
